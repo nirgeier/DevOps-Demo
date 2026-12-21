@@ -1,0 +1,28 @@
+# ArgoCD Application: deploys the Helm chart from this repo to the local
+# cluster. ArgoCD pulls the chart straight from GitHub (main branch).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: devops-demo
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/nirgeier/DevOps-Demo.git
+    targetRevision: main
+    path: chart/devops-demo
+    helm:
+      releaseName: devops-demo
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: devops-demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

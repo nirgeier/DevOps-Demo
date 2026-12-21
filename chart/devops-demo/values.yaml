@@ -1,0 +1,23 @@
+# Default values for devops-demo.
+
+replicaCount: 2
+
+image:
+  # Images are pushed by CI: ghcr.io/<owner>/<repo>:<branch>
+  repository: ghcr.io/nirgeier/devops-demo
+  tag: main
+  pullPolicy: IfNotPresent
+
+containerPort: 80
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
