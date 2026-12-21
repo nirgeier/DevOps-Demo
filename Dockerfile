@@ -1,11 +1,9 @@
-# main branch image: nginx
-# Other branches replace this file with their own dedicated Dockerfile
-# (httpd, python, caddy).
-FROM nginx:alpine
+# httpd branch image: Apache HTTP Server
+FROM httpd:alpine
 
 LABEL org.opencontainers.image.source="https://github.com/nirgeier/DevOps-Demo" \
-      org.opencontainers.image.description="DevOps-Demo static site served by nginx"
+      org.opencontainers.image.description="DevOps-Demo static site served by Apache httpd"
 
-COPY app/ /usr/share/nginx/html/
+COPY app/ /usr/local/apache2/htdocs/
 
 EXPOSE 80
