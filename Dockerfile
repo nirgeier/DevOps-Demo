@@ -1,11 +1,9 @@
-# main branch image: nginx
-# Other branches replace this file with their own dedicated Dockerfile
-# (httpd, python, caddy).
-FROM nginx:alpine
+# caddy branch image: Caddy web server
+FROM caddy:alpine
 
 LABEL org.opencontainers.image.source="https://github.com/nirgeier/DevOps-Demo" \
-      org.opencontainers.image.description="DevOps-Demo static site served by nginx"
+      org.opencontainers.image.description="DevOps-Demo static site served by Caddy"
 
-COPY app/ /usr/share/nginx/html/
+COPY app/ /usr/share/caddy/
 
 EXPOSE 80
